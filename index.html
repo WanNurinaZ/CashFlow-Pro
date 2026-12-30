@@ -1,0 +1,150 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CashFlow Pro | SME Financial Simulator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>CashFlow Pro</h1>
+        <p>SME Working Capital & Cash Conversion Simulator</p>
+    </header>
+
+    <main>
+
+        <section class="welcome">
+            <h2>Understand Your Cash Flow Better</h2>
+            <p>
+                Manage your working capital and discover how small changes
+                can improve your business cash flow.
+            </p>
+        </section>
+
+        <section class="input-section">
+            <h2>Financial Information</h2>
+            <p>Enter your business financial information below.</p>
+
+            <div class="input-grid">
+
+                <div class="input-group">
+                    <label for="cogs">Annual Cost of Goods Sold (RM)</label>
+                    <input type="number" id="cogs" value="720000">
+                </div>
+
+                <div class="input-group">
+                    <label for="inventory">Average Inventory (RM)</label>
+                    <input type="number" id="inventory" value="120000">
+                </div>
+
+                <div class="input-group">
+                    <label for="sales">Annual Credit Sales (RM)</label>
+                    <input type="number" id="sales" value="1095000">
+                </div>
+
+                <div class="input-group">
+                    <label for="receivables">Average Accounts Receivable (RM)</label>
+                    <input type="number" id="receivables" value="136875">
+                </div>
+
+                <div class="input-group">
+                    <label for="payables">Average Accounts Payable (RM)</label>
+                    <input type="number" id="payables" value="90000">
+                </div>
+
+                <div class="input-group">
+                    <label for="currentAssets">Current Assets (RM)</label>
+                    <input type="number" id="currentAssets" value="350000">
+                </div>
+
+                <div class="input-group">
+                    <label for="currentLiabilities">Current Liabilities (RM)</label>
+                    <input type="number" id="currentLiabilities" value="200000">
+                </div>
+
+            </div>
+
+            <button onclick="calculateCashFlow()">Calculate My Cash Flow</button>
+        </section>
+
+        <section class="results-section">
+            <h2>Your Financial Results</h2>
+
+            <div class="results-grid">
+
+                <div class="result-card">
+                    <h3>Inventory Days (DIO)</h3>
+                    <p id="dio">60.83 days</p>
+                </div>
+
+                <div class="result-card">
+                    <h3>Receivable Days (DSO)</h3>
+                    <p id="dso">45.63 days</p>
+                </div>
+
+                <div class="result-card">
+                    <h3>Payable Days (DPO)</h3>
+                    <p id="dpo">45.63 days</p>
+                </div>
+
+                <div class="result-card highlight">
+                    <h3>Cash Conversion Cycle</h3>
+                    <p id="ccc">60.83 days</p>
+                </div>
+
+                <div class="result-card">
+                    <h3>Current Ratio</h3>
+                    <p id="currentRatio">1.75 : 1</p>
+                </div>
+
+                <div class="result-card">
+                    <h3>Quick Ratio</h3>
+                    <p id="quickRatio">1.15 : 1</p>
+                </div>
+
+                <div class="result-card">
+                    <h3>Net Working Capital</h3>
+                    <p id="workingCapital">RM150,000.00</p>
+                </div>
+
+            </div>
+        </section>
+
+        <section class="scenario-section">
+            <h2>Scenario Analysis</h2>
+            <p>What if your customers pay you 5 days earlier?</p>
+
+            <label for="reductionDays">
+                Reduce collection period (days):
+            </label>
+
+            <input type="number" id="reductionDays" value="5" min="0">
+
+            <button onclick="calculateScenario()">Run Scenario</button>
+
+            <div class="scenario-result">
+                <h3>Estimated Cash Released</h3>
+                <p id="cashReleased">RM15,000.00</p>
+
+                <h3>New Cash Conversion Cycle</h3>
+                <p id="newCCC">55.83 days</p>
+            </div>
+        </section>
+
+        <footer>
+            <p>
+                CashFlow Pro is an educational financial simulator.
+                Results are estimates and do not represent actual financial advice.
+            </p>
+        </footer>
+
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
